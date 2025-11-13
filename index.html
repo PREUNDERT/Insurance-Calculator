@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thompson Total Protection – Life Insurance Needs Calculator</title>
+  <style>
+    :root{
+      --gold:#D4AF37;
+      --gold-700:#b8922e;
+      --ink:#0b0b0c;
+      --panel:#121214;
+      --muted:#8a8f98;
+      --ring:#ffffff22;
+      --ok:#0bb07b;
+      --warn:#d97706;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#0a0a0b 0%, #111113 60%, #0a0a0b 100%);
+      color:#f5f6f7;
+      font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+    }
+    .wrap{max-width:1000px; margin:0 auto; padding:28px 16px 80px}
+    header{
+      display:flex; align-items:center; justify-content:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:18px;
+      border-bottom:1px solid var(--ring); padding-bottom:14px;
+    }
+    h1{font-size:20px; margin:0}
+    .tagline{color:var(--muted); font-size:13px}
+    .card{
+      background:linear-gradient(180deg,#141416,#0f0f11);
+      border:1px solid var(--ring);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 10px 30px #0006;
+    }
+    .grid{display:grid; grid-template-columns:1fr; gap:14px}
+    @media(min-width:800px){.grid{grid-template-columns:1fr 1fr}}
+    label{display:block; font-weight:600; margin-bottom:6px}
+    .sub{font-weight:400; color:var(--muted); font-size:12px}
+    input[type="number"], select{
+      width:100%; box-sizing:border-box; padding:12px 12px;
+      background:#0c0c0e; color:#f6f7f8; border:1px solid #2a2a2e;
+      border-radius:12px; outline:none;
+    }
+    input[type="number"]:focus, select:focus{ border-color: var(--gold)}
+    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .btn{
+      padding:12px 16px; border-radius:12px; border:1px solid #000; cursor:pointer;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .btn-primary{
+      background:linear-gradient(180deg, #f1d581, var(--gold), #b98a1e);
+      color:#14120a;
+      box-shadow: inset 0 1px 1px #fff7, 0 6px 16px #0008;
+    }
+    .btn-ghost{ background:transparent; border-color:#2a2a2e; color:#f5f6f7 }
+    .muted{ color:var(--muted) }
+    .result{display:grid; gap:14px; grid-template-columns:1fr; margin-top:16px}
+    @media(min-width:900px){.result{grid-template-columns: 1.3fr .7fr}}
+    .stat{background:#0b0b0d; border:1px solid var(--ring); border-radius:14px; padding:14px}
+    .stat h3{margin:4px 0 8px; font-size:16px; color:#f7f7f9}
+    .money{ font-size:28px; font-weight:900; letter-spacing:.3px }
+    .divider{ height:1px; background:var(--ring); margin:8px 0 14px }
+    .small{ font-size:12px }
+    footer{margin-top:28px; color:var(--muted); font-size:12px; text-align:center}
+    a.cta{ color:#14120a; text-decoration:none }
+    .hint{ font-size:12px; color:var(--muted) }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Thompson Total Protection</h1>
+        <div class="tagline">Where Protection Meets Peace of Mind</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px">Life Insurance Needs Calculator</h2>
+      <p class="muted" style="margin-top:0">Calculate an estimate of the coverage your family may need. No contact info required and no third-party redirects.</p>
+
+      <div class="grid" id="form">
+        <div>
+          <label for="income">Annual Income <span class="sub">(before tax)</span></label>
+          <input type="number" id="income" min="0" step="1000" placeholder="e.g., 65000" />
+        </div>
+        <div>
+          <label for="years">Years to Replace Income <span class="sub">(typ. 10–15)</span></label>
+          <input type="number" id="years" min="0" step="1" placeholder="10" />
+        </div>
+        <div>
+          <label for="debts">Other Debts <span class="sub">(credit cards, auto, personal)</span></label>
+          <input type="number" id="debts" min="0" step="500" placeholder="e.g., 12000" />
+        </div>
+        <div>
+          <label for="mortgage">Mortgage Balance</label>
+          <input type="number" id="mortgage" min="0" step="1000" placeholder="e.g., 215000" />
+        </div>
+        <div>
+          <label for="children">Children / Dependents</label>
+          <input type="number" id="children" min="0" step="1" placeholder="e.g., 2" />
+        </div>
+        <div>
+          <label for="eduPerChild">Education Fund per Child <span class="sub">(optional)</span></label>
+          <input type="number" id="eduPerChild" min="0" step="1000" placeholder="e.g., 20000" />
+        </div>
+        <div>
+          <label for="savings">Available Savings & Investments <span class="sub">(exclude retirement if you prefer)</span></label>
+          <input type="number" id="savings" min="0" step="500" placeholder="e.g., 15000" />
+        </div>
+        <div>
+          <label for="existing">Existing Life Insurance Coverage</label>
+          <input type="number" id="existing" min="0" step="1000" placeholder="e.g., 100000" />
+        </div>
+        <div>
+          <label for="final">Final Expenses <span class="sub">(funeral, admin)</span></label>
+          <input type="number" id="final" min="0" step="500" placeholder="e.g., 15000" value="15000" />
+        </div>
+        <div>
+          <label for="rate">Assumed Investment Return <span class="sub">(for income replacement)</span></label>
+          <select id="rate">
+            <option value="0.03">3% (conservative)</option>
+            <option value="0.04" selected>4% (balanced)</option>
+            <option value="0.05">5% (moderate)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="calc">Calculate Coverage</button>
+        <button class="btn btn-ghost" id="reset">Reset</button>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="stat">
+          <h3>Needs-Based Recommendation</h3>
+          <div class="money" id="needsOut">$0</div>
+          <div class="divider"></div>
+          <div class="small" id="explainNeeds"></div>
+        </div>
+        <div style="display:grid; gap:12px">
+          <div class="stat">
+            <h3>Income Multiple (10× rule)</h3>
+            <div class="money" id="tenX">$0</div>
+            <div class="hint">Quick rule of thumb based on annual income.</div>
+          </div>
+          <div class="stat">
+            <h3>DIME Method</h3>
+            <div class="money" id="dime">$0</div>
+            <div class="hint">Debts + Income + Mortgage + Education.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" id="ctaRow" hidden>
+        <a class="btn btn-primary cta" id="ctaQuote" href="#" target="_blank" rel="noopener">Get My Personalized Quote</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>Results are estimates for educational purposes and not financial advice. Actual needs depend on your full financial picture. © Thompson Total Protection</p>
+      <p class="small">Licensed Agent/Broker · NPN 21779396 · Alabama</p>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id)=>document.getElementById(id);
+    const fields = ["income","years","debts","mortgage","children","eduPerChild","savings","existing","final","rate"]; 
+
+    function val(n){
+      const v = parseFloat($(n).value.replace(/,/g,'') || '0');
+      return isNaN(v) ? 0 : v;
+    }
+    function money(n){
+      return n.toLocaleString(undefined,{style:'currency', currency:'USD', maximumFractionDigits:0});
+    }
+
+    function calc(){
+      const income = val('income');
+      const years = Math.max(0, val('years')) || 10;
+      const debts = val('debts');
+      const mortgage = val('mortgage');
+      const children = Math.max(0, val('children'));
+      const eduPerChild = val('eduPerChild');
+      const savings = val('savings');
+      const existing = val('existing');
+      const finalExp = val('final');
+      const rate = parseFloat($('rate').value);
+
+      const capitalIncome = Math.min(income * years, income / rate);
+      const education = children * eduPerChild;
+      const needsBase = Math.max(0, (capitalIncome + debts + mortgage + education + finalExp) - (savings + existing));
+
+      const tenX = Math.max(0, income * 10 - existing);
+      const dime = Math.max(0, (debts + (income * years) + mortgage + education + finalExp) - (savings + existing));
+
+      $('needsOut').textContent = money(needsBase);
+      $('tenX').textContent = money(tenX);
+      $('dime').textContent = money(dime);
+
+      $('explainNeeds').innerHTML = `Includes income replacement (${money(income)} × ${years} yrs with ${Math.round(rate*100)}% return cap), debts (${money(debts)}), mortgage (${money(mortgage)}), education (${money(education)}), and final expenses (${money(finalExp)}), minus your savings (${money(savings)}) and existing life insurance (${money(existing)}).`;
+
+      $('result').hidden = false;
+      $('ctaRow').hidden = false;
+
+      const top = Math.max(needsBase, tenX, dime);
+      const qs = `?coverage=${encodeURIComponent(Math.round(top/1000)*1000)}`;
+      $('ctaQuote').href = 'https://form.jotform.com/your-form-id' + qs; 
+    }
+
+    function reset(){
+      fields.forEach(id=>{$(id).value = $(id).tagName==='SELECT' ? $(id).value : ''});
+      $('result').hidden = true; $('ctaRow').hidden = true;
+    }
+
+    $('calc').addEventListener('click', calc);
+    $('reset').addEventListener('click', reset);
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' && e.target && ['INPUT','SELECT'].includes(e.target.tagName)){
+        e.preventDefault(); calc();
+      }
+    });
+  </script>
+</body>
+</html>
